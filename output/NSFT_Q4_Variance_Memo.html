@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NSFT Q4 Variance Memo — Automated Flash Close</title>
+<style>
+  @page { size: A4 portrait; margin: 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Inter", system-ui, sans-serif; color: #0f172a; background: #fff; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero { background: linear-gradient(125deg, #0f172a 0%, #1e3a5f 60%, #0e7c7b 100%); color: #fff; padding: 18px 22px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .hero .tag { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5eead4; font-weight: 800; }
+  .hero h1 { font-size: 20px; font-weight: 900; margin-top: 3px; }
+  .hero p { font-size: 10.5px; color: #dbeafe; margin-top: 2px; }
+  .gate { background: rgba(16,185,129,0.22); border: 1px solid #6ee7b7; color: #a7f3d0; padding: 6px 12px; border-radius: 8px; font-size: 9.5px; font-weight: 800; text-align: right; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .kpi { border: 1px solid #cbd5e1; border-radius: 9px; padding: 11px 12px; background: #f8fafc; }
+  .kpi .l { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; font-weight: 700; }
+  .kpi .v { font-size: 19px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+  .kpi .s { font-size: 9.5px; font-weight: 700; margin-top: 2px; }
+  .pos { color: #059669; } .neg { color: #dc2626; } .warn { color: #d97706; }
+  h2 { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #14213d; border-bottom: 2px solid #0e7c7b; padding-bottom: 3px; margin: 14px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.4px; }
+  th, td { padding: 6px 7px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #1e293b; color: #fff; font-size: 8.6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-bg { width: 100%; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 99px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 7.8px; font-weight: 800; }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-anom { background: #fee2e2; color: #991b1b; }
+  .decomp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .d-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; background: #fcfdff; text-align: center; }
+  .d-box .n { font-size: 17px; font-weight: 900; color: #14213d; }
+  .d-box .t { font-size: 9px; color: #475569; font-weight: 700; margin-top: 2px; }
+  .actions { margin-top: 10px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 6px; padding: 10px 13px; font-size: 9.2px; color: #451a03; }
+  .actions ul { margin-left: 15px; margin-top: 4px; line-height: 1.5; }
+  footer { margin-top: 14px; padding-top: 6px; border-top: 1px solid #cbd5e1; font-size: 8.2px; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div>
+      <div class="tag">Clean-Room Variance Memo Demo • 100% Synthetic Data</div>
+      <h1>NSFT — Q4 2026 Budget vs Actual Flash Report</h1>
+      <p>Automated Price/Volume decomposition, anomaly detection (|Var| ≥ 5% or ≥ IDR 5B), and exact reconciliation.</p>
+    </div>
+    <div class="gate">RECON GATE: PASS<br>DIFF: 0.0000 • P+V DIFF: 0.0000</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">Consolidated Revenue</div><div class="v">IDR 578.8B</div><div class="s pos">+15.4B (+2.74%) vs Bud</div></div>
+    <div class="kpi"><div class="l">Operating Expenses</div><div class="v">IDR 133.7B</div><div class="s neg">+5.2B (+4.05%) vs Bud</div></div>
+    <div class="kpi"><div class="l">Contribution Proxy</div><div class="v">IDR 39.9B</div><div class="s neg">-0.6B vs Bud</div></div>
+    <div class="kpi"><div class="l">Flagged Anomalies</div><div class="v warn">8 Items</div><div class="s" style="color:#475569;">Threshold: ±5% or ±5.0B</div></div>
+  </div>
+
+  <h2>1. Regional Revenue Variance &amp; Price / Volume Decomposition (IDR B)</h2>
+  <table>
+    <thead><tr><th>Region</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Var (B)</th><th class="num">Var %</th><th class="num">Vol Var</th><th class="num">Price/Mix</th><th>Magnitude</th><th>Flag</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><strong>Jabodetabek</strong></td>
+          <td class="num">193.2</td>
+          <td class="num">204.3</td>
+          <td class="num" style="font-weight:800;color:#10b981">+11.1</td>
+          <td class="num">+5.7%</td>
+          <td class="num">+7.8</td>
+          <td class="num">+3.3</td>
+          <td style="width:120px;"><div class="bar-bg"><div class="bar-fg" style="width:93.7%;background:#10b981;"></div></div></td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+        </tr>
+        <tr>
+          <td><strong>Jawa Barat</strong></td>
+          <td class="num">117.5</td>
+          <td class="num">112.4</td>
+          <td class="num" style="font-weight:800;color:#ef4444">-5.1</td>
+          <td class="num">-4.3%</td>
+          <td class="num">-4.5</td>
+          <td class="num">-0.6</td>
+          <td style="width:120px;"><div class="bar-bg"><div class="bar-fg" style="width:42.9%;background:#ef4444;"></div></div></td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+        </tr>
+        <tr>
+          <td><strong>Jawa Tengah</strong></td>
+          <td class="num">79.0</td>
+          <td class="num">84.6</td>
+          <td class="num" style="font-weight:800;color:#10b981">+5.7</td>
+          <td class="num">+7.2%</td>
+          <td class="num">+4.2</td>
+          <td class="num">+1.5</td>
+          <td style="width:120px;"><div class="bar-bg"><div class="bar-fg" style="width:48.0%;background:#10b981;"></div></div></td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+        </tr>
+        <tr>
+          <td><strong>Jawa Timur</strong></td>
+          <td class="num">101.5</td>
+          <td class="num">93.4</td>
+          <td class="num" style="font-weight:800;color:#ef4444">-8.1</td>
+          <td class="num">-8.0%</td>
+          <td class="num">-6.5</td>
+          <td class="num">-1.7</td>
+          <td style="width:120px;"><div class="bar-bg"><div class="bar-fg" style="width:68.4%;background:#ef4444;"></div></div></td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+        </tr>
+        <tr>
+          <td><strong>Luar Jawa</strong></td>
+          <td class="num">72.2</td>
+          <td class="num">84.0</td>
+          <td class="num" style="font-weight:800;color:#10b981">+11.8</td>
+          <td class="num">+16.4%</td>
+          <td class="num">+9.7</td>
+          <td class="num">+2.2</td>
+          <td style="width:120px;"><div class="bar-bg"><div class="bar-fg" style="width:100.0%;background:#10b981;"></div></div></td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+        </tr></tbody>
+  </table>
+
+  <div class="decomp">
+    <div class="d-box"><div class="n" style="color:#059669">+10.8B</div><div class="t">Total Volume Variance</div></div>
+    <div class="d-box"><div class="n" style="color:#0e7c7b">+4.6B</div><div class="t">Total Price / Mix Variance</div></div>
+    <div class="d-box"><div class="n">+15.4B</div><div class="t">Reconciled Revenue Variance (Diff 0.0000)</div></div>
+  </div>
+
+  <h2>2. Operating Expense Variance (IDR B)</h2>
+  <table>
+    <thead><tr><th>Expense Account</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Var (B)</th><th class="num">Var %</th><th>Flag</th><th>Root-Cause Note</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><strong>Cold-Chain Logistics & Fuel</strong></td>
+          <td class="num">44.0</td>
+          <td class="num">48.9</td>
+          <td class="num" style="font-weight:800;color:#ef4444">+4.9</td>
+          <td class="num">+11.1%</td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+          <td style="font-size:9px;color:#475569;">Higher diesel & peak-season spot freight</td>
+        </tr>
+        <tr>
+          <td><strong>Warehouse & Utilities</strong></td>
+          <td class="num">21.5</td>
+          <td class="num">22.1</td>
+          <td class="num" style="font-weight:800;color:#ef4444">+0.6</td>
+          <td class="num">+2.8%</td>
+          <td><span class="badge b-ok">IN_BAND</span></td>
+          <td style="font-size:9px;color:#475569;">Minor seasonal electricity overrun</td>
+        </tr>
+        <tr>
+          <td><strong>Sales & Trade Promotions</strong></td>
+          <td class="num">18.0</td>
+          <td class="num">16.4</td>
+          <td class="num" style="font-weight:800;color:#10b981">-1.6</td>
+          <td class="num">-8.9%</td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+          <td style="font-size:9px;color:#475569;">Disciplined discount reallocation</td>
+        </tr>
+        <tr>
+          <td><strong>Personnel & Field Ops</strong></td>
+          <td class="num">29.0</td>
+          <td class="num">29.4</td>
+          <td class="num" style="font-weight:800;color:#ef4444">+0.4</td>
+          <td class="num">+1.4%</td>
+          <td><span class="badge b-ok">IN_BAND</span></td>
+          <td style="font-size:9px;color:#475569;">Within approved hiring plan</td>
+        </tr>
+        <tr>
+          <td><strong>IT & Systems Maintenance</strong></td>
+          <td class="num">6.2</td>
+          <td class="num">6.0</td>
+          <td class="num" style="font-weight:800;color:#10b981">-0.2</td>
+          <td class="num">-3.2%</td>
+          <td><span class="badge b-ok">IN_BAND</span></td>
+          <td style="font-size:9px;color:#475569;">Favorable vendor renewal</td>
+        </tr>
+        <tr>
+          <td><strong>G&A / Corporate Overhead</strong></td>
+          <td class="num">9.8</td>
+          <td class="num">10.9</td>
+          <td class="num" style="font-weight:800;color:#ef4444">+1.1</td>
+          <td class="num">+11.2%</td>
+          <td><span class="badge b-anom">ANOMALY</span></td>
+          <td style="font-size:9px;color:#475569;">One-off audit & compliance accrual</td>
+        </tr></tbody>
+  </table>
+
+  <div class="actions">
+    <strong>Automated Management Focus Items (Triggered by Threshold Rules):</strong>
+    <ul>
+      <li><strong>Jabodetabek Revenue (+11.1B / +5.7%):</strong> Volume +7.8B, Price/Mix +3.3B.</li><li><strong>Jawa Barat Revenue (-5.1B / -4.3%):</strong> Volume -4.5B, Price/Mix -0.6B.</li><li><strong>Jawa Tengah Revenue (+5.7B / +7.2%):</strong> Volume +4.2B, Price/Mix +1.5B.</li><li><strong>Jawa Timur Revenue (-8.1B / -8.0%):</strong> Volume -6.5B, Price/Mix -1.7B.</li><li><strong>Luar Jawa Revenue (+11.8B / +16.4%):</strong> Volume +9.7B, Price/Mix +2.2B.</li>
+      <li><strong>Cold-Chain Logistics & Fuel (+4.9B / +11.1%):</strong> Higher diesel & peak-season spot freight.</li><li><strong>Sales & Trade Promotions (-1.6B / -8.9%):</strong> Disciplined discount reallocation.</li><li><strong>G&A / Corporate Overhead (+1.1B / +11.2%):</strong> One-off audit & compliance accrual.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>PT Nusantara Sejahtera Fiktif Tbk (NSFT) — 100% Synthetic Clean-Room Showcase</span>
+    <span>Generated automatically by variance-memo-demo</span>
+  </footer>
+</body>
+</html>
