@@ -4,7 +4,7 @@
 
 A **100% synthetic, clean-room** FP&A automation showcase that turns regional Budget vs Actual numbers into a reconciled one-page executive flash memo in under 1 second.
 
-> **Live Interactive Demo:** [https://begalborsky-ux.github.io/variance-memo-demo/](https://begalborsky-ux.github.io/variance-memo-demo/) (opens `output/NSFT_Q4_Variance_Memo.html` directly in your browser).
+> **Live Interactive Demo:** [https://nandazerlian.github.io/variance-memo-demo/](https://nandazerlian.github.io/variance-memo-demo/) (opens `output/NSFT_Q4_Variance_Memo.html` directly in your browser).
 
 > **Disclaimer:** Uses fictional company *PT Nusantara Sejahtera Fiktif Tbk (NSFT)* with synthetic Q4 numbers. Zero real corporate data.
 
